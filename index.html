@@ -1,0 +1,593 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Power Up ETG, Connected</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: a companion microsite. Navy hero with an illustrative employer status card, then guided tours by role, a reimbursement estimator, and commitments. Indiana navy and gold carry the palette. */
+:root{
+  --bg:#F5F7FB; --surface:#FFFFFF; --fg:#0F1B35; --muted:#52607B; --line:#D8DEEA;
+  --navy:#0B2A66; --navy-2:#123A87; --on-navy:#FFFFFF; --on-navy-muted:#B9C7E6;
+  --gold:#EBB000; --on-gold:#1B1500; --link:#1A59C9; --ok:#1C7A4D; --ok-bg:#E3F4EB; --warn-bg:#FFF3D1; --warn:#7A5600;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1226; --surface:#121C36; --fg:#ECF0FA; --muted:#9DAAC6; --line:#25314F;
+  --navy:#07173A; --navy-2:#102A5E; --link:#7FA9FF; --gold:#F2B824; --ok:#5FD39B; --ok-bg:#12332A; --warn-bg:#33290D; --warn:#F2C766; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1226; --surface:#121C36; --fg:#ECF0FA; --muted:#9DAAC6; --line:#25314F;
+  --navy:#07173A; --navy-2:#102A5E; --link:#7FA9FF; --gold:#F2B824; --ok:#5FD39B; --ok-bg:#12332A; --warn-bg:#33290D; --warn:#F2C766; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding-block:64px}
+.sec-head{display:grid;gap:10px;max-width:660px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+.sec-head p{color:var(--muted)}
+
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:64px}
+.nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-bottom:48px}
+.brand{font-family:var(--f-head);font-weight:600;letter-spacing:.01em;display:flex;gap:10px;align-items:center}
+.brand .wm{font-family:var(--f-head);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
+.brand .co{font-family:var(--f-body);font-weight:500;font-size:.82rem;color:var(--on-navy-muted);padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+.hero h1{text-transform:uppercase;letter-spacing:0}
+.fine-logo{height:40px;width:auto;display:block;margin-bottom:16px}
+footer.brandfoot{background:var(--navy);color:var(--on-navy-muted);border-top:none}
+footer.brandfoot strong{color:var(--on-navy)}
+footer.brandfoot .logos{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-bottom:18px}
+footer.brandfoot .logos img{height:44px;width:auto}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-size:.9rem}
+.nav a{color:var(--on-navy-muted);text-decoration:none}
+.nav a:hover{color:var(--on-navy)}
+.theme-btn{background:transparent;border:1px solid var(--on-navy-muted);color:var(--on-navy);border-radius:6px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{color:var(--on-navy-muted);max-width:520px;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:11px 20px;border:2px solid transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-gold{background:var(--gold);color:var(--on-gold)}
+.btn-ghost{border-color:var(--on-navy-muted);color:var(--on-navy);background:transparent}
+.btn-line{border-color:var(--line);background:var(--surface);color:var(--fg)}
+.notice{margin-top:40px;font-size:.82rem;color:var(--on-navy-muted);border-top:1px solid rgba(255,255,255,.18);padding-top:16px;max-width:760px}
+
+/* illustrative status card */
+.status{background:var(--surface);color:var(--fg);border-radius:14px;padding:20px;box-shadow:0 24px 50px rgba(0,0,0,.28);display:grid;gap:14px}
+.tag{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.status h3{font-size:1.15rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:.92rem}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.now .dot{border-color:var(--gold);background:var(--gold);color:var(--on-gold)}
+.pill{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.done .pill{background:var(--ok-bg);color:var(--ok)}
+.now .pill{background:var(--warn-bg);color:var(--warn)}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--navy-2);border-radius:99px}
+.kv{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.kv strong{color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* program facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fact{background:var(--surface);padding:22px;display:grid;gap:4px;min-width:0}
+.fact b{font-family:var(--f-head);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.88rem;color:var(--muted)}
+.src{margin-top:12px;font-size:.82rem;color:var(--muted)}
+
+/* tours */
+.tours{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tour{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-family:var(--f-head);font-weight:700}
+.tour.platform .avatar{background:var(--gold);color:var(--on-gold);border-radius:10px}
+.tour h3{font-size:1.1rem}
+.tour .who{font-size:.85rem;color:var(--muted)}
+.tour p.d{font-size:.92rem}
+.tour .btn{justify-self:start;padding:8px 14px;font-size:.9rem;margin-top:4px}
+
+/* dialog */
+dialog{border:none;border-radius:16px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--surface);color:var(--fg);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(5,12,30,.65)}
+.dlg{display:grid;gap:18px;padding:24px;overflow:auto;max-height:calc(100vh - 24px)}
+.dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-top h3{font-size:1.3rem}
+.x{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;font-size:1.2rem;color:var(--fg);cursor:pointer;flex:none}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--gold)}
+.step h4{font-family:var(--f-head);font-size:1.15rem;margin:0 0 8px}
+.step p{color:var(--muted)}
+.screen{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 14px}
+.screen .tag{padding-top:8px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.row:last-child{border:none}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:600;text-align:right}
+.dlg-nav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.count{font-size:.85rem;color:var(--muted)}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* estimator */
+.est{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.est>div{padding:28px;min-width:0}
+.est .out{background:var(--navy);color:var(--on-navy);display:grid;gap:14px;align-content:start}
+.field{display:grid;gap:6px;margin-bottom:20px}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem}
+.field output{font-variant-numeric:tabular-nums;color:var(--link)}
+input[type=range]{width:100%;accent-color:var(--navy-2)}
+.big{font-family:var(--f-head);font-size:clamp(2.4rem,6vw,3.4rem);color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:center}
+.chk{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:var(--gold);color:var(--on-gold);flex:none}
+.chk.no{background:transparent;border:2px solid var(--on-navy-muted);color:var(--on-navy-muted)}
+.out small{color:var(--on-navy-muted)}
+
+/* why / map */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.why div{border-top:3px solid var(--gold);padding-top:14px;display:grid;gap:6px}
+.why h3{font-size:1.15rem}
+.why p{color:var(--muted)}
+.map{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.94rem}
+.map th,.map td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{background:var(--navy);color:var(--on-navy);font-family:var(--f-head);font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.map td:first-child{font-weight:600;width:24%}
+.map td:nth-child(2){color:var(--muted);width:36%}
+.map tr:last-child td{border:none}
+.scroll-x{overflow-x:auto;border-radius:12px}
+.scroll-x .map{min-width:640px}
+
+/* explorer */
+.xp-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.xp-tab{flex:none;font:inherit;font-weight:600;font-size:.92rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.xp-tab .n{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:.75rem;font-variant-numeric:tabular-nums}
+.xp-tab[aria-selected="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.xp-tab[aria-selected="true"] .n{background:var(--gold);color:var(--on-gold)}
+.xp-tab.star .n::after{content:"\2605"}
+.xp-tab.star .n{font-size:0}
+.xp-tab.star .n::after{font-size:.8rem}
+.xp-panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:26px}
+.xp-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.xp-head h3{font-size:1.5rem}
+.xp-head p{color:var(--muted);max-width:560px;margin-top:6px}
+.xp-star{font:inherit;font-weight:600;font-size:.9rem;border:2px solid var(--navy-2);background:transparent;color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.xp-star[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.xp-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.xp-cols>div{min-width:0}
+.xp h4{font-family:var(--f-head);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.xp ul.plain{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:.94rem}
+.xp ul.plain li{padding-left:18px;position:relative}
+.xp ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.cap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;margin-bottom:10px}
+.cap b{font-size:.96rem}
+.cap p{font-size:.9rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--navy);color:var(--on-navy)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:.88rem;font-weight:500}
+.flow i{font-style:normal;color:var(--muted)}
+.xp-screen{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px 8px}
+.xp-screen .tag{padding:10px 0 4px}
+.xp-pri{margin-top:16px;font-size:.92rem;color:var(--muted)}
+.xp-pri b{color:var(--fg)}
+@media (max-width:900px){.xp-cols{grid-template-columns:1fr}}
+@media (max-width:560px){.xp-panel{padding:18px}}
+
+/* commitments */
+.commit{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.commit article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.commit h3{font-size:1.05rem}
+.commit p{font-size:.92rem;color:var(--muted)}
+
+/* monday */
+.mon{background:var(--navy);color:var(--on-navy)}
+.mon .sec-head p{color:var(--on-navy-muted)}
+.mon .eyebrow{color:var(--on-navy-muted)}
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.q{border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:18px;display:grid;gap:6px}
+.q b{font-family:var(--f-head);color:var(--gold)}
+.q span{color:var(--on-navy-muted);font-size:.93rem}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);padding-bottom:16px}
+
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:.84rem;color:var(--muted)}
+footer p+p{margin-top:10px}
+
+@media (max-width:900px){
+  .hero-grid,.est{grid-template-columns:1fr}
+  .tours{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .commit{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  section{padding-block:48px}
+  .tours,.why,.commit,.qs{grid-template-columns:1fr}
+  .est>div{padding:20px}
+  .dlg{padding:18px}
+}
+@media (prefers-reduced-motion:no-preference){.bar b{transition:width .4s}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Page">
+      <div class="brand"><span class="wm">Power Up ETG</span><span class="co">Salesforce × Indiana DWD</span></div>
+      <ul>
+        <li><a href="#tours">Guided tours</a></li>
+        <li><a href="#estimate">Estimator</a></li>
+        <li><a href="#help">Where we can help</a></li>
+        <li><a href="#commit">Commitments</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">Theme</button>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--on-navy-muted)">Power Up ETG &middot; Employer Training Grant</p>
+        <h1>Power up your workforce, from interest form to <em>reimbursement</em>.</h1>
+        <p class="lede">Employers, local workforce boards and DWD leadership see the same application, training plan, invoice and outcome, so more Hoosier workers get trained and paid more.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#tours">Start the guided tours</a>
+          <a class="btn btn-ghost" href="#help">Where we can help</a>
+          <a class="btn btn-ghost" href="https://dwdportal.dwd.in.gov/bs/bs_landing/" target="_blank" rel="noopener">Apply Now</a>
+        </div>
+      </div>
+      <aside class="status" aria-label="Illustrative employer status card">
+        <div class="tag">Illustrative employer view</div>
+        <h3>Midwest Fabrication Co. (example)</h3>
+        <ol class="steps">
+          <li class="done"><span class="dot">&#10003;</span><span>Interest form</span><span class="pill">Approved</span></li>
+          <li class="done"><span class="dot">&#10003;</span><span>Training plan</span><span class="pill">Approved</span></li>
+          <li class="done"><span class="dot">&#10003;</span><span>Grant agreement</span><span class="pill">Signed</span></li>
+          <li class="now"><span class="dot">4</span><span>Invoice and proof</span><span class="pill">In review</span></li>
+          <li><span class="dot"></span><span>Reimbursement</span><span class="pill">Next</span></li>
+        </ol>
+        <div>
+          <div class="kv"><span>Reimbursed or requested</span><strong>$20,000 of $50,000 cap</strong></div>
+          <div class="bar" style="margin-top:6px"><b style="width:40%"></b></div>
+        </div>
+      </aside>
+    </div>
+    <p class="notice"><strong>Please note:</strong> this page is a companion to our conversation, provided for discussion only. The screens, names and numbers shown are illustrative concepts. They are not a product demonstration or a commitment.</p>
+  </div>
+</header>
+
+<main>
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The program today</p>
+      <h2>Power Up ETG asks a lot of every application.</h2>
+      <p>Each grant touches an employer, a local workforce board and DWD. Every one needs to track eligibility, wages, training and payment.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>$5,000</b><span>up to, per trained employee, for self-attested training costs</span></div>
+      <div class="fact"><b>$50,000</b><span>annual cap per employer</span></div>
+      <div class="fact"><b>10%</b><span>wage increase for trained employees</span></div>
+      <div class="fact"><b>$20/hr</b><span>minimum wage threshold</span></div>
+    </div>
+    <p class="src"><strong>Also required:</strong> a current SUTA account, Secretary of State registration, a physical Indiana address, training that results in a certification, and a wage increase held for two consecutive quarters. Training since 1/1/2026 qualifies. Awards depend on local review and available state funding.</p>
+    <p class="src">Figures from the Power Up ETG manual and Fast Facts. We will confirm current terms with your team. <a href="https://www.in.gov/dwd/power-up/" target="_blank" rel="noopener">Power Up ETG page</a></p>
+  </div>
+</section>
+
+<section id="tours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Guided tours</p>
+      <h2>Who it serves, and how it works.</h2>
+      <p>Pick a role to walk through a day in their shoes, then see the connected platform behind all three.</p>
+    </div>
+    <div class="tours">
+      <article class="tour">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div><h3>Employer</h3><p class="who">Maria Reyes, HR Director</p></div>
+        <p class="d">Apply, submit a training plan and get reimbursed without chasing status by email.</p>
+        <button class="btn btn-line" data-tour="employer" type="button">Start tour</button>
+      </article>
+      <article class="tour">
+        <div class="avatar" aria-hidden="true">D</div>
+        <div><h3>Local workforce board</h3><p class="who">Devon Hart, Program Coordinator</p></div>
+        <p class="d">Review applications, verify invoices and release payment from one queue with the rules built in.</p>
+        <button class="btn btn-line" data-tour="board" type="button">Start tour</button>
+      </article>
+      <article class="tour">
+        <div class="avatar" aria-hidden="true">P</div>
+        <div><h3>Program leader</h3><p class="who">Priya Shah, DWD Leadership</p></div>
+        <p class="d">See statewide results by region and sector, and show what the investment delivers.</p>
+        <button class="btn btn-line" data-tour="leader" type="button">Start tour</button>
+      </article>
+      <article class="tour platform">
+        <div class="avatar" aria-hidden="true">&#9889;</div>
+        <div><h3>The platform</h3><p class="who">How it connects</p></div>
+        <p class="d">See how one platform works with your current DWD systems and finance tools to power all three.</p>
+        <button class="btn btn-line" data-tour="platform" type="button">Start tour</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="estimate" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Try it</p>
+      <h2>What would an employer see up front?</h2>
+      <p>A guided form can check eligibility and estimate the reimbursement before an employer starts an application. Move the sliders to see it work.</p>
+    </div>
+    <div class="est">
+      <div>
+        <div class="field"><label for="n">Employees to train <output id="nO">6</output></label><input id="n" type="range" min="1" max="15" value="6"></div>
+        <div class="field"><label for="r">Wage increase after training <output id="rO">12%</output></label><input id="r" type="range" min="0" max="30" value="12"></div>
+        <div class="field"><label for="w">Hourly wage after increase <output id="wO">$21.50</output></label><input id="w" type="range" min="14" max="40" step="0.5" value="21.5"></div>
+        <p class="src">Illustrative rules based on public guidance: 10% minimum increase, $20/hr wage floor, up to $5,000 per employee, $50,000 cap. Certification, documentation and plan requirements would be checked in the training plan.</p>
+      </div>
+      <div class="out">
+        <small>Maximum reimbursement</small>
+        <div class="big" id="amt">$30,000</div>
+        <ul class="checks" id="checks"></ul>
+        <small id="capNote"></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The big picture</p>
+      <h2>Why it matters</h2>
+      <p>The same foundation helps employers, staff and leaders.</p>
+    </div>
+    <div class="why">
+      <div><h3>Easier for employers</h3><p>One place to apply, submit plans and invoices, and see where a payment stands. Fewer phone calls and resubmissions.</p></div>
+      <div><h3>Faster for staff</h3><p>Rules for wages, caps and required documents are checked as work comes in, so reviewers focus on exceptions.</p></div>
+      <div><h3>Accountable by design</h3><p>Every dollar traces from approval to payment, with an audit trail that holds up to review.</p></div>
+      <div><h3>Proof of outcomes</h3><p>Report on wage gains, credentials and employers served across regions and sectors, not just dollars spent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="help" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Where Salesforce could help</p>
+      <h2>Explore the five areas.</h2>
+      <p>Pick an area to see what Power Up needs, what Salesforce could bring, and what we would like to learn from you. These are starting ideas for discussion.</p>
+    </div>
+    <div class="xp" id="explore">
+      <div class="xp-tabs" role="tablist" aria-label="Power Up areas" id="xTabs"></div>
+      <div class="xp-panel" id="xPanel" role="tabpanel"></div>
+      <p class="xp-pri" id="xPri"><b>Your priorities:</b> mark the areas that matter most as you explore, and we will start there.</p>
+    </div>
+  </div>
+</section>
+
+<section id="commit">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Trust is our #1 value</p>
+      <h2>Our commitments</h2>
+      <p>What we commit to as your partner.</p>
+    </div>
+    <div class="commit">
+      <article><h3>Keep what already works</h3><p>Your existing systems stay in place. We build around them, not over them.</p></article>
+      <article><h3>Rules built in</h3><p>Eligibility, caps and approvals are enforced in the workflow, and you control the rules.</p></article>
+      <article><h3>Every dollar traceable</h3><p>From application to ACH payment, each step is recorded and auditable.</p></article>
+      <article><h3>Local boards included</h3><p>Each board sees its own work, and DWD sees the statewide picture.</p></article>
+      <article><h3>Your team in the driver's seat</h3><p>Program staff adjust forms, rules and reports themselves, with training and support.</p></article>
+      <article><h3>Built on shared resources</h3><p>We bring the state's Salesforce Center of Excellence to every stage.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="mon" id="monday">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">For our conversation</p>
+      <h2>What we would like to learn from you.</h2>
+      <p>Our agenda follows Power Up's priorities. Share what matters most and we will start there.</p>
+    </div>
+    <div class="qs">
+      <div class="q"><b>Employer engagement</b><span>How do employers find and start with Power Up today? Where do they get stuck?</span></div>
+      <div class="q"><b>Applications</b><span>Which steps take the most staff time or cause the most back and forth?</span></div>
+      <div class="q"><b>Training plans</b><span>What do you need to see about each trained employee, credential and wage change?</span></div>
+      <div class="q"><b>Reimbursements</b><span>How are invoices verified and caps tracked now? What would make payment faster?</span></div>
+      <div class="q"><b>Reporting</b><span>Which numbers do leaders and legislators ask for, and how hard are they to produce?</span></div>
+      <div class="q"><b>Next steps</b><span>Who else should join, and what would make a small first step worth taking?</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Good questions</p>
+      <h2>Frequently asked</h2>
+    </div>
+    <details><summary>How would this work with our current CRM and systems?</summary><p>DWD already runs a CRM for the program. We would start by learning what works there. Existing systems remain the system of record where they work well. Salesforce connects through secure integrations so employers keep a familiar entry point and staff see one connected view. Integration details are confirmed with your team during design.</p></details>
+    <details><summary>What does it take to get started?</summary><p>We begin by aligning on goals and one or two first journeys, such as the employer application. From DWD we would need a business owner for the program, access to experts on current systems, and the program rules and manual. We agree on scope and timeline together.</p></details>
+    <details><summary>How is data protected, and who controls it?</summary><p>DWD owns its data. Access is role-based and auditable, so each local board sees only what it should. Security and privacy documentation is available on request, and specific controls are confirmed with your security team.</p></details>
+    <details><summary>How do local workforce boards fit?</summary><p>Boards can work in a shared platform with their own queues and views, while DWD sees statewide results. We would learn how each board operates before proposing a design.</p></details>
+    <details><summary>Where does the Center of Excellence help?</summary><p>The state's Salesforce Center of Excellence offers shared guidance, patterns and resources that agencies can reuse, which can shorten time to value. We would walk through what is available.</p></details>
+    <details><summary>What do the numbers on this page mean?</summary><p>Program figures come from public DWD guidance and should be confirmed with your team. Everything else is illustrative, to show how an experience could work. Screens, names and amounts are examples and subject to design validation.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="brandfoot">
+  <div class="wrap">
+        <p><strong>Salesforce</strong> × <strong>Indiana Department of Workforce Development</strong></p>
+    <p>This page is a companion for discussion only. All experiences, screens, flows, names and figures are illustrative concepts subject to design validation with DWD. They are not a product demonstration, a contractual commitment or an offer. No real employers, applications or payments are shown.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dlg">
+    <div class="dlg-top">
+      <div><p class="tag" id="dKick"></p><h3 id="dTitle"></h3></div>
+      <button class="x" id="dClose" type="button" aria-label="Close tour">&times;</button>
+    </div>
+    <div class="prog" id="dProg"></div>
+    <div class="step" id="dStep" aria-live="polite"></div>
+    <div class="dlg-nav">
+      <button class="btn btn-line" id="dPrev" type="button">Back</button>
+      <span class="count" id="dCount"></span>
+      <button class="btn btn-gold" id="dNext" type="button">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+var TOURS={
+employer:{kick:"Employer tour",title:"Maria Reyes, HR Director",steps:[
+ {h:"Start with a guided interest form",p:"Maria answers a few questions. The form checks for an Indiana location, the wage threshold and SUTA account before she spends time on an application.",ui:[["Indiana location","Confirmed"],["Wage after increase","$21.50/hr"],["Eligibility pre-check","Looks eligible"]]},
+ {h:"Build the training plan",p:"She adds employees, the certification, training cost and planned wage increases. The plan saves as she goes and she can invite a colleague to help.",ui:[["Employees in plan","6"],["Credential","Industry certification"],["Training cost each","Up to $5,000"],["Planned wage increase","12%"]]},
+ {h:"Review and sign the agreement",p:"Once the local board approves, Maria signs electronically. The approved plan becomes the record that invoices are checked against.",ui:[["Plan status","Approved"],["Agreement","Awaiting signature"],["Obligated amount","$30,000"]]},
+ {h:"Upload invoices and proof",p:"Maria uploads invoices and proof of training. A running tracker shows the amount used against the $50,000 annual cap.",ui:[["Invoices submitted","2 of 3"],["Cap used","$20,000 of $50,000"],["Documents needed","None"]]},
+ {h:"See payment status, not guess at it",p:"She gets a notice when each step moves, and can see when an ACH payment is scheduled. Reminders to keep the wage increase in place arrive on their own.",ui:[["Payment","Scheduled by ACH"],["Next reminder","Wage check"]]}]},
+board:{kick:"Workforce board tour",title:"Devon Hart, Program Coordinator",steps:[
+ {h:"One queue for everything waiting on you",p:"Applications, plans, agreements and invoices land in a single prioritized queue. Devon sees what is new, what is aging and what needs a second look.",ui:[["New applications","7"],["Invoices to verify","12"],["Aging over 10 days","3"]]},
+ {h:"Rules checked before review",p:"Wage thresholds, required documents and cap limits are checked automatically. Devon spends time on exceptions, not on arithmetic.",ui:[["Wage rule","Passed"],["Required documents","Checked"],["Per-employee amount","Passed"],["Missing document","Proof of completion"]]},
+ {h:"Approve, request changes or escalate",p:"Approvals follow the board's own routing. Questions go back to the employer inside the application, so nothing lives only in an inbox.",ui:[["Reviewer","Program Coordinator"],["Final invoice review","DWD"],["Employer message","Sent in portal"]]},
+ {h:"Hand off payment with a clean record",p:"Verified invoices go to DWD for final review. The local area then pays the employer by ACH and records the confirmation on the invoice.",ui:[["Verified invoices","$20,000"],["Final review","DWD"],["Payment method","ACH"],["Audit trail","Complete"]]}]},
+leader:{kick:"Program leader tour",title:"Priya Shah, DWD Leadership",steps:[
+ {h:"The statewide picture at a glance",p:"Priya sees applications, dollars obligated and dollars paid by region, updated as work happens instead of at month end.",ui:[["Employers served","Example: 412"],["Obligated","Example: $9.8M"],["Reimbursed","Example: $4.1M"]]},
+ {h:"Results, not only activity",p:"Beyond spend, she sees wage gains, credentials earned and wage gains held by sector, to show what the grant delivers for Hoosier workers.",ui:[["Average wage increase","Example: 13%"],["Credentials earned","Example: 2,150"],["Wage gain held 2 quarters","Example: 91%"]]},
+ {h:"Spot where help is needed",p:"Regions with slow turnaround or low employer uptake stand out, so outreach and staffing can go where they matter most.",ui:[["Avg days to payment","Example: 34"],["Lowest uptake","Highlighted by region"],["Suggested action","Targeted outreach"]]},
+ {h:"Answers for legislators and the Governor's office",p:"Reports are ready when requested, with the numbers traceable to individual records, so leadership can say what the program delivers with confidence.",ui:[["Report","Quarterly summary"],["Source","Linked to records"],["Shared with","Executive team"]]}]},
+platform:{kick:"Platform tour",title:"One connected platform",steps:[
+ {h:"Connect what you already run",p:"Your current CRM, finance, payment and wage data stay where they are. Secure integrations bring the information together so no one retypes anything.",ui:[["Current DWD CRM","Connected"],["Finance and payment","Connected"],["Wage and employer data","Connected"]]},
+ {h:"One record for each employer",p:"Applications, plans, invoices and conversations hang off a single employer record that DWD and every local board can use, within their permissions.",ui:[["Employer","One record"],["Visible to","DWD and its board"],["History","Full timeline"]]},
+ {h:"Workflow and rules, owned by your team",p:"Program staff adjust forms, eligibility rules and approvals when the program changes, without waiting on custom development.",ui:[["Rule change","Wage threshold update"],["Made by","Program staff"],["Live in","Days, not months"]]},
+ {h:"Assistants and insight on top",p:"An assistant answers employer questions and pre-checks eligibility. Dashboards and AI summaries help staff and leaders act sooner. All of it draws on the same trusted data.",ui:[["Employer assistant","Answers common questions"],["Staff summary","Flags stuck invoices"],["Dashboards","Region and sector views"]]}]}
+};
+var dlg=document.getElementById("dlg"),cur=null,idx=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var s=cur.steps[idx];
+  document.getElementById("dKick").textContent=cur.kick;
+  document.getElementById("dTitle").textContent=cur.title;
+  document.getElementById("dProg").innerHTML=cur.steps.map(function(_,i){return '<i class="'+(i<=idx?'on':'')+'"></i>'}).join("");
+  document.getElementById("dStep").innerHTML='<h4>'+esc(s.h)+'</h4><p>'+esc(s.p)+'</p><div class="screen"><div class="tag">Illustrative screen</div>'+s.ui.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join("")+'</div>';
+  document.getElementById("dCount").textContent=(idx+1)+" of "+cur.steps.length;
+  document.getElementById("dPrev").disabled=idx===0;
+  document.getElementById("dNext").textContent=idx===cur.steps.length-1?"Finish":"Next";
+}
+document.querySelectorAll("[data-tour]").forEach(function(b){b.addEventListener("click",function(){
+  cur=TOURS[b.getAttribute("data-tour")];idx=0;render();
+  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
+})});
+document.getElementById("dPrev").addEventListener("click",function(){if(idx>0){idx--;render()}});
+document.getElementById("dNext").addEventListener("click",function(){if(idx<cur.steps.length-1){idx++;render()}else{dlg.close()}});
+document.getElementById("dClose").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg){dlg.close()}});
+
+function est(){
+  var n=+document.getElementById("n").value,r=+document.getElementById("r").value,w=+document.getElementById("w").value;
+  document.getElementById("nO").textContent=n;
+  document.getElementById("rO").textContent=r+"%";
+  document.getElementById("wO").textContent="$"+w.toFixed(2);
+  var okR=r>=10,okW=w>=20,ok=okR&&okW;
+  var raw=n*5000,amt=ok?Math.min(raw,50000):0;
+  document.getElementById("amt").textContent="$"+amt.toLocaleString("en-US");
+  function li(pass,t){return '<li><span class="chk '+(pass?'':'no')+'">'+(pass?'&#10003;':'&ndash;')+'</span>'+t+'</li>'}
+  document.getElementById("checks").innerHTML=li(okR,"Wage increase of 10% or more")+li(okW,"Wage of $20/hr or more")+li(true,"Indiana location and SUTA account (checked in the form)");
+  var note="";
+  if(!ok){note="Adjust the wage increase or hourly wage to meet the thresholds."}
+  else if(raw>50000){note="Capped at $50,000 per employer per year. Remaining employees could be planned for next year."}
+  else{note=n+" employees at up to $5,000 each. $"+(50000-raw).toLocaleString("en-US")+" of annual cap remaining."}
+  document.getElementById("capNote").textContent=note;
+}
+["n","r","w"].forEach(function(id){document.getElementById(id).addEventListener("input",est)});
+est();
+
+var AREAS=[
+{k:"Employer engagement",sum:"Help more employers discover Power Up, start well and feel supported, in every region and sector.",
+ needs:["Reach the right employers by region, sector and past participation","Answer common questions quickly and consistently","Keep one relationship history across DWD and local boards"],
+ bring:[["One employer record","Every conversation, application and grant on a single record, shared with the right local board.",["Sales Cloud","Service Cloud"]],
+        ["Targeted outreach","Campaigns by sector and region, with follow-up when an employer starts but does not finish.",["Marketing Cloud","Account Engagement"]],
+        ["Employer portal","A branded front door with resources, the interest form and status for each employer.",["Experience Cloud"]],
+        ["Employer assistant","Answers eligibility questions from the program manual and hands off to staff when needed.",["Agentforce"]]],
+ flow:["Find employers","Reach out","Interest form","Staff follow-up","Application"],
+ screen:["Outreach: advanced manufacturing, one region (example)",[["Employers matching","126"],["Started interest form","38"],["Stalled for 7+ days","9"],["Top question this week","Wage threshold"]]],
+ ask:["How do employers hear about Power Up today?","Do local boards run their own outreach?","What do employers ask staff most often?"]},
+{k:"Applications",sum:"Move applications from submission to a signed agreement faster, with rules checked as the employer fills in the form.",
+ needs:["Check Indiana location, wage, sector and training rules","Route approvals through the local board and DWD","Produce a signed agreement that invoices can be checked against"],
+ bring:[["Guided intake","A step-by-step form that checks eligibility as the employer goes and only asks what is needed.",["OmniStudio","Flow"]],
+        ["Approval routing","Each board's review path, with second approvals and reminders when items age.",["Flow","Public Sector Solutions"]],
+        ["Documents and signature","Upload, review and e-sign in one place, stored on the application.",["Salesforce Contracts","E-signature"]],
+        ["Rules your team owns","Program staff update thresholds and questions when the program changes.",["Flow","Custom metadata"]]],
+ flow:["Submit","Eligibility check","Board review","DWD approval","Agreement signed"],
+ screen:["Application review (example)",[["Indiana location","Passed"],["Wage threshold","Passed"],["SUTA account","Passed"],["Missing item","Proof of business address"]]],
+ ask:["Which application steps cause the most back and forth?","How do boards and DWD split approvals today?","Which rules change most often?"]},
+{k:"Training plans",sum:"Capture who is being trained, in what, for how long, and how their wages will change, in a record everyone can trust.",
+ needs:["Track employees, certifications, costs and planned wage increases","Handle changes after approval, such as a swapped employee","Connect each plan to the invoices that follow"],
+ bring:[["Plan builder","Employers add employees and credentials in the portal. Plans save as they go.",["Experience Cloud","Flow"]],
+        ["Structured plan record","Employee, certification, training cost and wage plan as data, not attachments.",["Platform data model"]],
+        ["Change requests","Mid-plan changes go back for approval with the history kept.",["Flow","Approvals"]],
+        ["Credential and provider list","A maintained list of credentials and providers employers can pick from.",["Platform data model"]]],
+ flow:["Add employees","Choose credential","Set cost and wages","Approve","Track progress"],
+ screen:["Training plan (example)",[["Employees","6"],["Credential","Industry certification"],["Training cost each","Up to $5,000"],["Planned wage increase","12%"],["Status","Approved"]]],
+ ask:["What must you capture about each employee?","How are mid-plan changes handled now?","Which credentials and providers are most common?"]},
+{k:"Reimbursements",sum:"Verify invoices quickly, track per-employee and annual caps automatically, and make payment status visible.",
+ needs:["Verify invoices and proof against the approved plan","Enforce the per-employee amount and annual cap","Pay the employer by ACH after DWD final review"],
+ bring:[["Invoice intake","Employers upload invoices and proof. Each is matched to the approved plan automatically.",["Experience Cloud","Flow"]],
+        ["Cap tracking","Running totals against the $5,000 per-employee maximum and $50,000 annual cap.",["Flow","Platform data model"]],
+        ["Payment record","The local area pays by ACH and the confirmation is stored on the invoice.",["Platform data model"]],
+        ["Wage follow-up","Automatic check-ins to confirm the wage increase holds for two quarters.",["Flow","Marketing Cloud"]]],
+ flow:["Upload invoice","Match to plan","Local review","DWD approval","Pay by ACH"],
+ screen:["Invoice verification (example)",[["Invoice total","$20,000"],["Matches approved plan","Yes"],["Annual cap used","$20,000 of $50,000"],["Payment","Scheduled by ACH"]]],
+ ask:["How are invoices verified today, and how long does it take?","How do you track caps across plans?","Which finance system receives payment requests?"]},
+{k:"Reporting",sum:"Show leaders, legislators and auditors what Power Up delivers, with numbers they can trace to individual records.",
+ needs:["Results by region, sector and employer","Audit-ready history for every dollar","Views that fit each local board and DWD leadership"],
+ bring:[["Live dashboards","Applications, dollars and outcomes updated as work happens.",["Tableau","CRM Analytics"]],
+        ["Role-based views","Each board sees its own work. DWD sees the whole state.",["Sharing rules"]],
+        ["Outcome data","Bring wage and credential outcomes together with grant records.",["Data Cloud"]],
+        ["Plain-language summaries","Ask questions of the data and get a summary leaders can use.",["Agentforce"]]],
+ flow:["Records","Dashboards","Board views","Statewide view","Legislative report"],
+ screen:["Statewide results (example)",[["Employers served","412"],["Average wage increase","13%"],["Credentials earned","2,150"],["Avg days to payment","34"]]],
+ ask:["Which numbers are asked for most often?","How long does a report take to produce now?","What outcome data is available beyond grant records?"]}
+];
+var xi=0,xStar={};
+function xr(){
+  var A=AREAS[xi];
+  document.getElementById("xTabs").innerHTML=AREAS.map(function(a,i){
+    return '<button class="xp-tab'+(xStar[i]?' star':'')+'" role="tab" id="xt'+i+'" aria-selected="'+(i===xi)+'" aria-controls="xPanel" tabindex="'+(i===xi?0:-1)+'" data-i="'+i+'" type="button"><span class="n">'+(i+1)+'</span>'+esc(a.k)+'</button>';
+  }).join("");
+  var p=document.getElementById("xPanel");
+  p.setAttribute("aria-labelledby","xt"+xi);
+  p.innerHTML='<div class="xp-head"><div><h3>'+esc(A.k)+'</h3><p>'+esc(A.sum)+'</p></div><button class="xp-star" id="xStar" aria-pressed="'+(!!xStar[xi])+'" type="button">'+(xStar[xi]?'Marked as a priority':'This matters most to us')+'</button></div>'
+  +'<div class="xp-cols"><div><h4>What Power Up needs</h4><ul class="plain">'+A.needs.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul><h4 style="margin-top:26px">Explore with us</h4><ul class="plain">'+A.ask.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")+'</ul></div>'
+  +'<div><h4>What Salesforce could bring</h4>'+A.bring.map(function(c){return '<div class="cap"><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p><div class="chips">'+c[2].map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join("")+'</div></div>'}).join("")+'</div></div>'
+  +'<div><h4>How it could flow</h4><div class="flow">'+A.flow.map(function(f,i){return (i?'<i aria-hidden="true">&rarr;</i>':'')+'<span>'+esc(f)+'</span>'}).join("")+'</div></div>'
+  +'<div class="xp-screen"><div class="tag">Illustrative screen &middot; '+esc(A.screen[0])+'</div>'+A.screen[1].map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join("")+'</div>';
+  var names=AREAS.filter(function(a,i){return xStar[i]}).map(function(a){return a.k});
+  document.getElementById("xPri").innerHTML='<b>Your priorities:</b> '+(names.length?esc(names.join(", ")):'mark the areas that matter most as you explore, and we will start there.');
+}
+document.getElementById("xTabs").addEventListener("click",function(e){var b=e.target.closest(".xp-tab");if(b){xi=+b.getAttribute("data-i");xr();document.getElementById("xt"+xi).focus()}});
+document.getElementById("xTabs").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){xi=(xi+(e.key==="ArrowRight"?1:AREAS.length-1))%AREAS.length;xr();document.getElementById("xt"+xi).focus();e.preventDefault()}
+});
+document.getElementById("xPanel").addEventListener("click",function(e){if(e.target.id==="xStar"){xStar[xi]=!xStar[xi];xr();document.getElementById("xStar").focus()}});
+xr();
+
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var root=document.documentElement,dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+  root.setAttribute("data-theme",dark?"light":"dark");
+});
+</script>
+</body></html>
